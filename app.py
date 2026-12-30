@@ -16,266 +16,85 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap');
-
-    :root {
-        --ink: #172033;
-        --muted: #68748a;
-        --brand: #635bff;
-        --brand-dark: #4c46d9;
-        --line: #e8eaf2;
-    }
-
-    html, body, [class*="css"] {
-        font-family: "DM Sans", sans-serif;
-    }
-
     .stApp {
-        background:
-            radial-gradient(circle at 12% 8%, rgba(99, 91, 255, 0.10), transparent 22rem),
-            radial-gradient(circle at 92% 16%, rgba(45, 212, 191, 0.09), transparent 20rem),
-            #f7f8fc;
-    }
-    .stApp > header {
-        background: transparent;
+        background: linear-gradient(135deg, #eef2ff 0%, #faf5ff 55%, #fff7ed 100%);
     }
     [data-testid="stHeader"] {
         background: transparent;
     }
-    #MainMenu, footer {
-        visibility: hidden;
-    }
-    .block-container {
-        max-width: 1180px;
-        padding-top: 2rem;
-        padding-bottom: 3rem;
-    }
-
-    .brand-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin: 0 0 1.1rem;
-    }
-    .brand {
-        display: flex;
-        align-items: center;
-        gap: 0.65rem;
-        color: var(--ink);
-        font-family: "Manrope", sans-serif;
-        font-size: 1.05rem;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-    }
-    .brand-mark {
-        display: grid;
-        place-items: center;
-        width: 38px;
-        height: 38px;
-        border-radius: 12px;
-        background: linear-gradient(135deg, #746cff 0%, #5047d7 100%);
-        color: white;
-        font-size: 1.1rem;
-        box-shadow: 0 8px 18px rgba(99, 91, 255, 0.22);
-    }
-    .status-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        padding: 0.48rem 0.72rem;
-        border: 1px solid #e4e7ef;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.86);
-        color: #64748b;
-        font-size: 0.78rem;
-        font-weight: 700;
-    }
-    .status-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #34d399;
-        box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.13);
-    }
-
     .hero {
-        position: relative;
-        overflow: hidden;
-        padding: 1.55rem 1.75rem;
-        border-radius: 20px;
-        background: linear-gradient(115deg, #1f2942 0%, #293653 58%, #3b4566 100%);
-        box-shadow: 0 18px 38px rgba(31, 41, 66, 0.14);
-        margin-bottom: 1.35rem;
-    }
-    .hero::after {
-        content: "";
-        position: absolute;
-        right: -3.5rem;
-        top: -5.5rem;
-        width: 14rem;
-        height: 14rem;
-        border: 1.5rem solid rgba(255, 255, 255, 0.055);
-        border-radius: 50%;
+        padding: 1.25rem 1.5rem 1rem;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(99, 102, 241, 0.12);
+        box-shadow: 0 12px 35px rgba(79, 70, 229, 0.10);
+        margin-bottom: 1.25rem;
     }
     .hero h1 {
-        position: relative;
-        z-index: 1;
-        color: #ffffff;
-        font-family: "Manrope", sans-serif;
-        font-size: clamp(1.55rem, 2.5vw, 2.15rem);
-        line-height: 1.15;
-        letter-spacing: -0.035em;
-        margin: 0 0 0.45rem;
+        color: #1e1b4b;
+        margin-bottom: 0.35rem;
     }
     .hero p {
-        position: relative;
-        z-index: 1;
-        color: #cbd4e6;
-        font-size: 0.98rem;
+        color: #64748b;
+        font-size: 1.05rem;
         margin: 0;
     }
-
-    [data-testid="stVerticalBlockBorderWrapper"] {
-        border-radius: 18px !important;
-        border: 1px solid var(--line) !important;
-        background: rgba(255, 255, 255, 0.96);
-        box-shadow: 0 12px 30px rgba(35, 43, 66, 0.055);
-    }
-    [data-testid="stVerticalBlockBorderWrapper"] > div {
-        padding: 0.25rem;
-    }
-
     [data-testid="stButton"] button {
         width: 100%;
-        border-radius: 11px;
-        min-height: 3.05rem;
+        border-radius: 12px;
+        border: 0;
+        min-height: 3.25rem;
         font-weight: 700;
-        transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+        background: linear-gradient(135deg, #4f46e5, #7c3aed);
+        color: white;
+        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
     }
     [data-testid="stButton"] button:hover {
-        transform: translateY(-1px);
-    }
-    [data-testid="stButton"] button[kind="primary"] {
-        border: 0;
-        background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+        background: linear-gradient(135deg, #4338ca, #6d28d9);
         color: white;
-        box-shadow: 0 9px 20px rgba(99, 91, 255, 0.22);
+        border: 0;
     }
-    [data-testid="stButton"] button[kind="secondary"] {
-        background: #f8f9fc;
-        color: #566176;
-        border: 1px solid #e5e7ef;
-        box-shadow: none;
-    }
-
     .section-title {
-        color: var(--ink);
-        font-family: "Manrope", sans-serif;
-        font-size: 1.12rem;
-        font-weight: 800;
-        letter-spacing: -0.025em;
-        margin-bottom: 0.2rem;
+        color: #312e81;
+        font-weight: 750;
+        margin-bottom: 0.15rem;
     }
     .section-subtitle {
-        color: var(--muted);
+        color: #94a3b8;
         font-size: 0.9rem;
-        margin-bottom: 0.9rem;
+        margin-bottom: 1rem;
     }
     [data-testid="stImage"] img {
-        border-radius: 10px;
-        background: #111827;
-    }
-    iframe[title="streamlit_drawable_canvas.st_canvas"] {
-        width: 320px !important;
-        height: 320px !important;
-        max-width: 100% !important;
+        border-radius: 12px;
     }
     [data-testid="stMetric"] {
-        background: #f8f9fc;
-        border: 1px solid #eceef4;
-        border-radius: 13px;
-        padding: 0.7rem 0.8rem;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 0.75rem 1rem;
     }
     [data-testid="stMetricLabel"],
     [data-testid="stMetricLabel"] p {
-        color: #738096 !important;
+        color: #475569 !important;
         font-weight: 700;
     }
     [data-testid="stMetricValue"] {
-        color: var(--ink) !important;
-        font-family: "Manrope", sans-serif;
-        font-size: 1.85rem !important;
+        color: #1e1b4b !important;
+        font-size: 2rem !important;
         font-weight: 800;
+    }
+    [data-testid="stMetricDelta"] {
+        color: #475569 !important;
+    }
+    .prediction-result-title {
+        color: #1e1b4b !important;
+        font-size: 1.35rem;
+        font-weight: 800;
+        margin: 0.75rem 0;
     }
     [data-testid="stCaptionContainer"],
     [data-testid="stCaptionContainer"] p {
-        color: #7a8599 !important;
-    }
-    .idle-state {
-        min-height: 124px;
-        display: grid;
-        place-items: center;
-        text-align: center;
-        border: 1px dashed #dfe3ec;
-        border-radius: 14px;
-        background: #fafbfe;
-        color: #8791a5;
-        font-size: 0.86rem;
-        padding: 1rem;
-    }
-    .idle-icon {
-        display: grid;
-        place-items: center;
-        width: 42px;
-        height: 42px;
-        margin: 0 auto 0.55rem;
-        border-radius: 50%;
-        background: #efefff;
-        color: #635bff;
-        font-size: 1.1rem;
-    }
-    .prediction-label {
-        color: #8791a5;
-        font-size: 0.78rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        margin: 0.85rem 0 0.45rem;
-    }
-    .confidence-row {
-        display: grid;
-        grid-template-columns: 1.5rem 1fr 3.2rem;
-        align-items: center;
-        gap: 0.55rem;
-        margin: 0.42rem 0;
-        color: #59647a;
-        font-size: 0.82rem;
-    }
-    .confidence-track {
-        height: 7px;
-        overflow: hidden;
-        border-radius: 999px;
-        background: #edf0f5;
-    }
-    .confidence-fill {
-        height: 100%;
-        border-radius: 999px;
-        background: linear-gradient(90deg, #746cff, #5b54d9);
-    }
-
-    @media (max-width: 720px) {
-        .block-container {
-            padding: 1rem 0.75rem 2rem;
-        }
-        .hero {
-            padding: 1.25rem;
-        }
-        .brand-row {
-            padding: 0 0.15rem;
-        }
-        .status-chip {
-            display: none;
-        }
+        color: #475569 !important;
     }
     </style>
     """,
@@ -363,13 +182,6 @@ def clear_digit_canvas():
 
 st.markdown(
     """
-    <div class="brand-row">
-        <div class="brand">
-            <span class="brand-mark">✦</span>
-            <span>Digit Canvas</span>
-        </div>
-        <div class="status-chip"><span class="status-dot"></span> Model ready</div>
-    </div>
     <div class="hero">
         <h1>Handwritten Digit Recognition</h1>
         <p>Draw a digit from 0 to 9 and let AI recognize it instantly.</p>
@@ -378,7 +190,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-left_column, right_column = st.columns([1.12, 0.88], gap="large")
+left_column, right_column = st.columns([1.15, 0.85], gap="large")
 
 with left_column:
     with st.container(border=True):
@@ -387,17 +199,16 @@ with left_column:
             '<div class="section-subtitle">Use a mouse or touchscreen for the best result</div>',
             unsafe_allow_html=True,
         )
-        canvas_column, canvas_spacer = st.columns([1, 0.16], gap="small")
+        canvas_column, _ = st.columns([1, 2], gap="small")
         with canvas_column:
             canvas_result = st_canvas(
                 fill_color="rgba(255, 255, 255, 0.3)",
-                stroke_width=20,
+                stroke_width=18,
                 stroke_color="white",
-                background_color="#20293b",
-                height=320,
-                width=320,
+                background_color="#111827",
+                height=300,
+                width=300,
                 drawing_mode="freedraw",
-                display_toolbar=False,
                 key=f"digit_canvas_{st.session_state.digit_canvas_version}",
             )
         st.button(
@@ -426,13 +237,10 @@ with right_column:
                     model_input[0, :, :, 0],
                     caption="28 x 28 preview",
                     clamp=True,
-                    width=118,
+                    width=130,
                 )
             else:
-                st.markdown(
-                    '<div class="idle-state"><div><div class="idle-icon">✎</div>Waiting for a drawing</div></div>',
-                    unsafe_allow_html=True,
-                )
+                st.info("Waiting for a drawing")
 
         with button_column:
             st.write("")
@@ -454,24 +262,7 @@ with right_column:
                 metric_column, confidence_column = st.columns(2)
                 metric_column.metric("Digit", prediction)
                 confidence_column.metric("Confidence", f"{confidence:.1%}")
-                st.markdown(
-                    '<div class="prediction-label">Top predictions</div>',
-                    unsafe_allow_html=True,
-                )
-
-                top_indices = np.argsort(probabilities)[-3:][::-1]
-                for index in top_indices:
-                    probability = float(probabilities[index])
-                    st.markdown(
-                        '<div class="confidence-row">'
-                        f'<strong>{index}</strong>'
-                        '<div class="confidence-track">'
-                        f'<div class="confidence-fill" style="width:{probability:.1%}"></div>'
-                        '</div>'
-                        f'<span>{probability:.1%}</span>'
-                        '</div>',
-                        unsafe_allow_html=True,
-                    )
-                st.caption("Powered by a CNN trained on the MNIST dataset.")
+                st.progress(float(confidence))
+                st.caption("Powered by a CNN trained on the MNIST handwritten-digit dataset.")
         else:
             st.caption("Draw a digit, then select Predict digit.")
