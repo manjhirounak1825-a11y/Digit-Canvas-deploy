@@ -215,7 +215,6 @@ with left_column:
         height=300,
         width=300,
         drawing_mode="freedraw",
-        return_image_data=True,
         key=f"digit_canvas_{st.session_state.digit_canvas_version}",
     )
     st.button(

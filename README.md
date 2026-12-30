@@ -13,7 +13,7 @@ A Streamlit application that recognizes handwritten digits from 0 to 9. Users dr
 ## Requirements
 
 - Python 3.10 or newer
-- The packages in `requerment.txt`
+- The packages in `requirements.txt`
 
 Required application packages include:
 
@@ -36,8 +36,7 @@ Install the dependencies:
 
 ```powershell
 python -m pip install --upgrade pip
-python -m pip install -r requerment.txt
-python -m pip install streamlit streamlit-drawable-canvas
+python -m pip install -r requirements.txt
 ```
 
 ## Run the Application
