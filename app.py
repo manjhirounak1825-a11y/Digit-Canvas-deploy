@@ -54,14 +54,6 @@ st.markdown(
         color: white;
         border: 0;
     }
-    .canvas-card, .result-card {
-        background: rgba(255, 255, 255, 0.88);
-        border: 1px solid rgba(148, 163, 184, 0.18);
-        border-radius: 20px;
-        padding: 1.25rem;
-        box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
-        height: 100%;
-    }
     .section-title {
         color: #312e81;
         font-weight: 750;
@@ -201,77 +193,76 @@ st.markdown(
 left_column, right_column = st.columns([1.15, 0.85], gap="large")
 
 with left_column:
-    st.markdown(
-        '<div class="canvas-card">'
-        '<div class="section-title">Draw your digit</div>'
-        '<div class="section-subtitle">Use a mouse or touchscreen for the best result</div>',
-        unsafe_allow_html=True,
-    )
-    canvas_result = st_canvas(
-        fill_color="rgba(255, 255, 255, 0.3)",
-        stroke_width=18,
-        stroke_color="white",
-        background_color="#111827",
-        height=300,
-        width=300,
-        drawing_mode="freedraw",
-        key=f"digit_canvas_{st.session_state.digit_canvas_version}",
-    )
-    st.button(
-        "Clear drawing",
-        type="secondary",
-        on_click=clear_digit_canvas,
-        use_container_width=True,
-    )
-    st.markdown("</div>", unsafe_allow_html=True)
+    with st.container(border=True):
+        st.markdown(
+            '<div class="section-title">Draw your digit</div>'
+            '<div class="section-subtitle">Use a mouse or touchscreen for the best result</div>',
+            unsafe_allow_html=True,
+        )
+        canvas_column, _ = st.columns([1, 2], gap="small")
+        with canvas_column:
+            canvas_result = st_canvas(
+                fill_color="rgba(255, 255, 255, 0.3)",
+                stroke_width=18,
+                stroke_color="white",
+                background_color="#111827",
+                height=300,
+                width=300,
+                drawing_mode="freedraw",
+                key=f"digit_canvas_{st.session_state.digit_canvas_version}",
+            )
+        st.button(
+            "Clear drawing",
+            type="secondary",
+            on_click=clear_digit_canvas,
+            use_container_width=True,
+        )
 
 model_input = None
 if canvas_result.image_data is not None:
     model_input = prepare_canvas_image(canvas_result.image_data)
 
 with right_column:
-    st.markdown(
-        '<div class="result-card">'
-        '<div class="section-title">Prediction</div>'
-        '<div class="section-subtitle">Model-ready preview and confidence</div>',
-        unsafe_allow_html=True,
-    )
+    with st.container(border=True):
+        st.markdown(
+            '<div class="section-title">Prediction</div>'
+            '<div class="section-subtitle">Model-ready preview and confidence</div>',
+            unsafe_allow_html=True,
+        )
 
-    preview_column, button_column = st.columns([0.72, 1.28], gap="medium")
-    with preview_column:
-        if model_input is not None:
-            st.image(
-                model_input[0, :, :, 0],
-                caption="28 x 28 preview",
-                clamp=True,
-                width=130,
-            )
+        preview_column, button_column = st.columns([0.72, 1.28], gap="medium")
+        with preview_column:
+            if model_input is not None:
+                st.image(
+                    model_input[0, :, :, 0],
+                    caption="28 x 28 preview",
+                    clamp=True,
+                    width=130,
+                )
+            else:
+                st.info("Waiting for a drawing")
+
+        with button_column:
+            st.write("")
+            predict_clicked = st.button("Predict digit", type="primary")
+
+        if predict_clicked:
+            if model_input is None:
+                st.warning("Draw a digit on the canvas first.")
+            else:
+                model = load_canvas_classifier()
+                probabilities = model.predict(model_input, verbose=0)[0]
+                prediction = int(np.argmax(probabilities))
+                confidence = probabilities[prediction]
+
+                st.markdown(
+                    '<h3 class="prediction-result-title">Result</h3>',
+                    unsafe_allow_html=True,
+                )
+                metric_column, confidence_column = st.columns(2)
+                metric_column.metric("Digit", prediction)
+                confidence_column.metric("Confidence", f"{confidence:.1%}")
+                st.progress(float(confidence))
+                st.caption("Powered by a CNN trained on the MNIST handwritten-digit dataset.")
         else:
-            st.info("Waiting for a drawing")
-
-    with button_column:
-        st.write("")
-        predict_clicked = st.button("Predict digit", type="primary")
-
-    if predict_clicked:
-        if model_input is None:
-            st.warning("Draw a digit on the canvas first.")
-        else:
-            model = load_canvas_classifier()
-            probabilities = model.predict(model_input, verbose=0)[0]
-            prediction = int(np.argmax(probabilities))
-            confidence = probabilities[prediction]
-
-            st.markdown(
-                '<h3 class="prediction-result-title">Result</h3>',
-                unsafe_allow_html=True,
-            )
-            metric_column, confidence_column = st.columns(2)
-            metric_column.metric("Digit", prediction)
-            confidence_column.metric("Confidence", f"{confidence:.1%}")
-            st.progress(float(confidence))
-            st.caption("Powered by a CNN trained on the MNIST handwritten-digit dataset.")
-    else:
-        st.caption("Draw a digit, then select Predict digit.")
-
-    st.markdown("</div>", unsafe_allow_html=True)
+            st.caption("Draw a digit, then select Predict digit.")
